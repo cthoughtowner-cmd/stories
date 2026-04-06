@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--color-background-tertiary);
+    color: var(--color-text-primary);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  .hero {
+    background: #0f1923;
+    color: #fff;
+    padding: 4rem 2rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(29,158,117,0.25);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 10%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 1px solid rgba(83,74,183,0.3);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #5DCAA5;
+    border: 1px solid rgba(93,202,165,0.3);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    max-width: 700px;
+    margin-bottom: 1.2rem;
+    color: #fff;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: #5DCAA5;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .hero-meta span { color: rgba(255,255,255,0.35); }
+
+  .toc-bar {
+    background: var(--color-background-primary);
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    padding: 0.75rem 2rem;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .toc-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-tertiary);
+    margin-right: 0.5rem;
+  }
+
+  .toc-pill {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--color-background-secondary);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    border: none;
+    font-family: 'Sora', sans-serif;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+
+  .toc-pill:hover {
+    background: #1D9E75;
+    color: #fff;
+  }
+
+  .content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+  }
+
+  .section {
+    padding: 3rem 0 1rem;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+
+  .section:last-child { border-bottom: none; }
+
+  .phase-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .phase-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    min-width: 56px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    text-align: center;
+    letter-spacing: 0.05em;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+
+  .phase-num.green { background: #E1F5EE; color: #0F6E56; }
+  .phase-num.purple { background: #EEEDFE; color: #3C3489; }
+  .phase-num.blue { background: #E6F1FB; color: #0C447C; }
+  .phase-num.amber { background: #FAEEDA; color: #633806; }
+  .phase-num.coral { background: #FAECE7; color: #712B13; }
+  .phase-num.pink { background: #FBEAF0; color: #72243E; }
+  .phase-num.teal { background: #E1F5EE; color: #085041; }
+
+  .phase-title-block h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-text-primary);
+    margin-bottom: 0.3rem;
+  }
+
+  .phase-subtitle {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .prose p {
+    margin-bottom: 1.1rem;
+    color: var(--color-text-secondary);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .prose p:last-child { margin-bottom: 0; }
+
+  .callout {
+    border-left: 3px solid #1D9E75;
+    background: #E1F5EE;
+    padding: 1rem 1.25rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1.5rem 0;
+  }
+
+  .callout-title {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #085041;
+    margin-bottom: 0.4rem;
+  }
+
+  .callout p {
+    font-size: 14px;
+    color: #0F6E56;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .callout.purple {
+    border-left-color: #534AB7;
+    background: #EEEDFE;
+  }
+  .callout.purple .callout-title { color: #26215C; }
+  .callout.purple p { color: #3C3489; }
+
+  .callout.amber {
+    border-left-color: #BA7517;
+    background: #FAEEDA;
+  }
+  .callout.amber .callout-title { color: #412402; }
+  .callout.amber p { color: #633806; }
+
+  .callout.blue {
+    border-left-color: #378ADD;
+    background: #E6F1FB;
+  }
+  .callout.blue .callout-title { color: #042C53; }
+  .callout.blue p { color: #0C447C; }
+
+  .callout.coral {
+    border-left-color: #D85A30;
+    background: #FAECE7;
+  }
+  .callout.coral .callout-title { color: #4A1B0C; }
+  .callout.coral p { color: #712B13; }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 1rem 0;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    border: 0.5px solid;
+  }
+
+  .tag.green { background: #E1F5EE; color: #085041; border-color: #9FE1CB; }
+  .tag.purple { background: #EEEDFE; color: #26215C; border-color: #AFA9EC; }
+  .tag.blue { background: #E6F1FB; color: #042C53; border-color: #85B7EB; }
+  .tag.amber { background: #FAEEDA; color: #412402; border-color: #FAC775; }
+  .tag.coral { background: #FAECE7; color: #4A1B0C; border-color: #F0997B; }
+
+  .pipeline-visual {
+    background: #0f1923;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    overflow-x: auto;
+  }
+
+  .pipeline-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    min-width: 600px;
+  }
+
+  .pipe-step {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 8px 14px;
+    flex: 1;
+    text-align: center;
+  }
+
+  .pipe-step-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .pipe-step-name {
+    font-size: 13px;
+    color: rgba(255,255,255,0.9);
+    font-weight: 500;
+  }
+
+  .pipe-step.active { border-color: #1D9E75; background: rgba(29,158,117,0.15); }
+  .pipe-step.active .pipe-step-name { color: #5DCAA5; }
+
+  .pipe-arrow {
+    color: rgba(255,255,255,0.2);
+    font-size: 16px;
+    padding: 0 6px;
+    flex-shrink: 0;
+  }
+
+  .jira-board {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin: 1.5rem 0;
+  }
+
+  .jira-col {
+    background: var(--color-background-secondary);
+    border-radius: 8px;
+    padding: 10px;
+    border: 0.5px solid var(--color-border-tertiary);
+  }
+
+  .jira-col-header {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-tertiary);
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+
+  .jira-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    color: var(--color-text-secondary);
+  }
+
+  .jira-card-id {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--color-text-tertiary);
+    margin-bottom: 3px;
+  }
+
+  .epic-pill {
+    display: inline-block;
+    font-size: 9px;
+    font-family: 'DM Mono', monospace;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-top: 4px;
+  }
+
+  .epic-pill.train { background: #EEEDFE; color: #3C3489; }
+  .epic-pill.payment { background: #E1F5EE; color: #0F6E56; }
+  .epic-pill.auth { background: #FAEEDA; color: #633806; }
+  .epic-pill.ui { background: #E6F1FB; color: #0C447C; }
+
+  .ai-box {
+    background: #0f1923;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    border: 1px solid rgba(83,74,183,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ai-box::before {
+    content: 'AI';
+    position: absolute;
+    top: 1rem; right: 1.25rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: rgba(175,169,236,0.5);
+    border: 1px solid rgba(175,169,236,0.25);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .ai-box-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: #AFA9EC;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .ai-note-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: flex-start;
+  }
+
+  .ai-note-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-weight: 500;
+  }
+
+  .ai-note-badge.feat { background: rgba(29,158,117,0.2); color: #5DCAA5; }
+  .ai-note-badge.fix { background: rgba(215,90,48,0.2); color: #F0997B; }
+  .ai-note-badge.perf { background: rgba(83,74,183,0.2); color: #AFA9EC; }
+  .ai-note-badge.sec { background: rgba(186,117,23,0.2); color: #FAC775; }
+
+  .ai-note-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.5;
+  }
+
+  .ai-note-diff {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .rollout-board {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 1.5rem 0;
+  }
+
+  .rollout-header {
+    background: var(--color-background-secondary);
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+
+  .rollout-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+  }
+
+  .live-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #1D9E75;
+    display: inline-block;
+    margin-right: 5px;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .rollout-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+
+  .rollout-row:last-child { border-bottom: none; }
+
+  .store-badge {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    padding: 2px 8px;
+    border-radius: 4px;
+    min-width: 62px;
+    text-align: center;
+    font-weight: 500;
+  }
+
+  .store-badge.ios { background: #E6F1FB; color: #0C447C; }
+  .store-badge.android { background: #E1F5EE; color: #085041; }
+
+  .rollout-pct {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    min-width: 40px;
+  }
+
+  .rollout-bar-wrap {
+    flex: 1;
+    height: 6px;
+    background: var(--color-background-secondary);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .rollout-bar {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s ease;
+  }
+
+  .rollout-bar.ios { background: #378ADD; }
+  .rollout-bar.android { background: #1D9E75; }
+
+  .rollout-status {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--color-text-tertiary);
+    min-width: 70px;
+    text-align: right;
+  }
+
+  .rollout-status.ok { color: #1D9E75; }
+  .rollout-status.warn { color: #BA7517; }
+  .rollout-status.pause { color: #D85A30; }
+
+  .divider-label {
+    text-align: center;
+    padding: 2rem 0 0;
+    position: relative;
+  }
+
+  .divider-label::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0; right: 0;
+    height: 0.5px;
+    background: var(--color-border-tertiary);
+    top: calc(50% + 0.5rem);
+  }
+
+  .divider-inner {
+    display: inline-block;
+    background: var(--color-background-tertiary);
+    padding: 0 1rem;
+    position: relative;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .security-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin: 1.5rem 0;
+  }
+
+  .security-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 8px;
+    padding: 12px;
+  }
+
+  .security-icon {
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--color-text-tertiary);
+  }
+
+  .security-card-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin-bottom: 4px;
+  }
+
+  .security-card-desc {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+  }
+
+  .clearance-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #E1F5EE;
+    color: #085041;
+    border: 0.5px solid #9FE1CB;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 1rem;
+  }
+
+  .check { color: #1D9E75; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div style="max-width:860px; margin: 0 auto;">
+    <div class="hero-tag">Engineering Deep Dive</div>
+    <h1>The Mobile <em>Release Train</em> — Engineering Discipline from Code to Store</h1>
+    <div class="hero-meta">
+      <span>Platform Engineering</span>
+      <span>&#183;</span>
+      <span>Mobile DevOps</span>
+      <span>&#183;</span>
+      <span>CI/CD &amp; AI Automation</span>
+      <span>&#183;</span>
+      <span>15 min read</span>
+    </div>
+  </div>
+</div>
+
+<div class="toc-bar">
+  <span class="toc-label">Jump to</span>
+  <button class="toc-pill" onclick="document.getElementById('s1').scrollIntoView({behavior:'smooth'})">Coding Kickoff</button>
+  <button class="toc-pill" onclick="document.getElementById('s2').scrollIntoView({behavior:'smooth'})">Jira Structure</button>
+  <button class="toc-pill" onclick="document.getElementById('s3').scrollIntoView({behavior:'smooth'})">Release Train</button>
+  <button class="toc-pill" onclick="document.getElementById('s4').scrollIntoView({behavior:'smooth'})">CI/CD</button>
+  <button class="toc-pill" onclick="document.getElementById('s5').scrollIntoView({behavior:'smooth'})">AI Release Notes</button>
+  <button class="toc-pill" onclick="document.getElementById('s6').scrollIntoView({behavior:'smooth'})">Security</button>
+  <button class="toc-pill" onclick="document.getElementById('s7').scrollIntoView({behavior:'smooth'})">Store Release</button>
+  <button class="toc-pill" onclick="document.getElementById('s8').scrollIntoView({behavior:'smooth'})">Rollout Board</button>
+</div>
+
+<div class="content">
+
+  <!-- INTRO -->
+  <div class="section" style="border-bottom:none; padding-top: 2.5rem;">
+    <div class="prose">
+      <p>Shipping a mobile app is nothing like deploying a web service. You can't hotfix a binary already in a user's pocket. The App Store review clock is unpredictable. Android's fragmentation is real. A botched release at 10% rollout can crash your crashlytics dashboard faster than you can type <code>git revert</code>.</p>
+      <p>This post walks through how mature mobile engineering teams orchestrate the entire release lifecycle — from the moment a sprint kicks off to the moment 100% of your users are running the latest build — with Jira as the coordination backbone, CI/CD as the engine, and AI doing the paperwork nobody wants to do.</p>
+    </div>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="section" id="s1">
+    <div class="phase-header">
+      <div class="phase-num green">PHASE 01</div>
+      <div class="phase-title-block">
+        <h2>The Coding Kickoff</h2>
+        <div class="phase-subtitle">Sprint planning → feature branches → subsystem ownership</div>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Every release starts not with code, but with alignment. A release kickoff meeting brings together mobile leads, product owners, and QA leads to lock the scope. This is where the release version is named (e.g. <code>v4.12.0</code>), a code-freeze date is set, and epics are explicitly tagged to the release milestone in Jira.</p>
+      <p>The team structure matters enormously here. A typical mid-scale mobile product has three to five subsystem squads — Authentication, Payments, Core UI, Notifications, and Data Sync, for example — each with its own Jira project. Each squad owns a vertical slice of the codebase and delivers features independently, but all roads converge on a single release train.</p>
+      <p>Feature branches follow a strict naming convention tied to Jira: <code>feature/MOB-1234-biometric-fallback</code>. This isn't just hygiene — it's the key that lets CI/CD automation stitch together which commits belong to which release.</p>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">Kickoff checklist</div>
+      <p>Release version locked &#8594; Milestone created in Jira &#8594; Epics assigned &#8594; Code freeze date published &#8594; QA environment provisioned</p>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="section" id="s2">
+    <div class="phase-header">
+      <div class="phase-num purple">PHASE 02</div>
+      <div class="phase-title-block">
+        <h2>Jira Project Architecture for Multiple Subsystems</h2>
+        <div class="phase-subtitle">Cross-project epics · child issue hierarchies · release milestones</div>
+      </div>
+    </div>
+    <div class="prose">
+      <p>When your mobile product is built by multiple squads — each with a dedicated Jira project like <code>AUTH</code>, <code>PAY</code>, <code>UIKIT</code>, <code>NOTIF</code> — you need a coordination layer above individual projects. This is where a dedicated <strong>Mobile Release</strong> project (<code>MOB-REL</code>) becomes critical.</p>
+      <p>The hierarchy works like this: a top-level Epic in <code>MOB-REL</code> represents the entire release train (e.g. <em>Mobile v4.12.0 Release Train</em>). Beneath it, sub-epics map to each subsystem. Child issues (Stories, Tasks, Bugs) live in the subsystem's own project but are linked to the parent epic via Jira's cross-project linking or Portfolio/Advanced Roadmaps.</p>
+    </div>
+
+    <div class="jira-board">
+      <div class="jira-col">
+        <div class="jira-col-header">MOB-REL / Epic</div>
+        <div class="jira-card">
+          <div class="jira-card-id">MOB-REL-88</div>
+          v4.12.0 Release Train
+          <div><span class="epic-pill train">RELEASE EPIC</span></div>
+        </div>
+      </div>
+      <div class="jira-col">
+        <div class="jira-col-header">AUTH / Stories</div>
+        <div class="jira-card">
+          <div class="jira-card-id">AUTH-441</div>
+          Biometric passkey fallback
+          <div><span class="epic-pill auth">AUTH EPIC</span></div>
+        </div>
+        <div class="jira-card">
+          <div class="jira-card-id">AUTH-449</div>
+          Session token refresh race
+          <div><span class="epic-pill auth">AUTH EPIC</span></div>
+        </div>
+      </div>
+      <div class="jira-col">
+        <div class="jira-col-header">PAY / Stories</div>
+        <div class="jira-card">
+          <div class="jira-card-id">PAY-210</div>
+          Wallet UPI deep link v2
+          <div><span class="epic-pill payment">PAY EPIC</span></div>
+        </div>
+        <div class="jira-card">
+          <div class="jira-card-id">PAY-218</div>
+          EMI calculator redesign
+          <div><span class="epic-pill payment">PAY EPIC</span></div>
+        </div>
+      </div>
+      <div class="jira-col">
+        <div class="jira-col-header">UIKIT / Stories</div>
+        <div class="jira-card">
+          <div class="jira-card-id">UIKIT-88</div>
+          Dynamic type accessibility
+          <div><span class="epic-pill ui">UI EPIC</span></div>
+        </div>
+        <div class="jira-card">
+          <div class="jira-card-id">UIKIT-95</div>
+          Dark mode token update
+          <div><span class="epic-pill ui">UI EPIC</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>With Advanced Roadmaps, the release manager gets a single Gantt-style view across all four subsystem epics, all mapping up to the release train epic. This is your single source of truth for delivery progress — not spreadsheets, not Slack messages.</p>
+      <p>Custom Jira fields like <code>Target Release</code>, <code>Risk Level</code>, and <code>QA Signoff Status</code> make it possible to build JQL-powered dashboards that surface at a glance what's green, what's at risk, and what's been deferred to the next train.</p>
+    </div>
+
+    <div class="callout purple">
+      <div class="callout-title">Jira hierarchy</div>
+      <p>Release Epic (MOB-REL) &#8594; Sub-Epics per subsystem &#8594; Stories/Tasks per squad &#8594; Bugs linked via cross-project references</p>
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="section" id="s3">
+    <div class="phase-header">
+      <div class="phase-num blue">PHASE 03</div>
+      <div class="phase-title-block">
+        <h2>The Mobile Release Train</h2>
+        <div class="phase-subtitle">Code freeze · branch strategy · train gates</div>
+      </div>
+    </div>
+    <div class="prose">
+      <p>A <em>release train</em> is a cadence-based release rhythm where the schedule drives the train, not the features. If your feature isn't ready by the code-freeze date, it doesn't board this train — it catches the next one. This discipline eliminates the chaotic "just one more PR" culture that causes late-night hotfixes and Sunday deploys.</p>
+      <p>On code-freeze day, CI automatically cuts a <code>release/v4.12.0</code> branch from <code>main</code>. From this point, only bug fixes with a Jira ticket linked to the release epic are cherry-picked in. New feature development continues on main, targeting the <em>next</em> release.</p>
+      <p>The train has formal gates: a green gate (all subsystem builds passing), a yellow gate (QA signoff on critical paths), and a red gate (security clearance). Each gate is automated through CI status checks linked directly to Jira ticket statuses via webhooks.</p>
+    </div>
+
+    <div class="pipeline-visual">
+      <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.35); letter-spacing:0.1em; text-transform:uppercase; margin-bottom: 12px;">Release branch lifecycle</div>
+      <div class="pipeline-row">
+        <div class="pipe-step">
+          <div class="pipe-step-label">day 0</div>
+          <div class="pipe-step-name">Sprint start</div>
+        </div>
+        <div class="pipe-arrow">&#8594;</div>
+        <div class="pipe-step active">
+          <div class="pipe-step-label">code freeze</div>
+          <div class="pipe-step-name">Branch cut</div>
+        </div>
+        <div class="pipe-arrow">&#8594;</div>
+        <div class="pipe-step">
+          <div class="pipe-step-label">gate 1</div>
+          <div class="pipe-step-name">QA signoff</div>
+        </div>
+        <div class="pipe-arrow">&#8594;</div>
+        <div class="pipe-step">
+          <div class="pipe-step-label">gate 2</div>
+          <div class="pipe-step-name">Security</div>
+        </div>
+        <div class="pipe-arrow">&#8594;</div>
+        <div class="pipe-step active">
+          <div class="pipe-step-label">gate 3</div>
+          <div class="pipe-step-name">Store submit</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tag-list">
+      <span class="tag blue">release/v4.12.0</span>
+      <span class="tag green">cherry-pick only</span>
+      <span class="tag amber">no direct feature merges</span>
+      <span class="tag purple">automated gate checks</span>
+    </div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div class="section" id="s4">
+    <div class="phase-header">
+      <div class="phase-num amber">PHASE 04</div>
+      <div class="phase-title-block">
+        <h2>CI/CD Automation — The Engine Room</h2>
+        <div class="phase-subtitle">Per-subsystem pipelines · unified release pipeline · Jira sync</div>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Each subsystem squad runs its own CI pipeline (GitHub Actions, Bitrise, or Fastlane depending on the stack). These subsystem pipelines handle unit tests, snapshot tests, linting, and module build validation. They push their status back to Jira via the Jira REST API — automatically moving issues to <em>In Testing</em> when a PR is merged, and to <em>Done</em> when tests pass.</p>
+      <p>The master release pipeline sits above the subsystem pipelines. It assembles the full app binary from all subsystem modules, runs integration tests, generates the signed IPA and APK/AAB, and orchestrates the downstream store deployment steps. Triggered automatically when the release branch gate conditions are met in Jira.</p>
+    </div>
+
+    <div class="pipeline-visual">
+      <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.35); letter-spacing:0.1em; text-transform:uppercase; margin-bottom: 14px;">Unified CI/CD flow</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px; min-width: 560px;">
+        <div class="pipe-step" style="text-align:center;">
+          <div class="pipe-step-label">squad CI</div>
+          <div class="pipe-step-name">AUTH build</div>
+        </div>
+        <div class="pipe-step" style="text-align:center;">
+          <div class="pipe-step-label">squad CI</div>
+          <div class="pipe-step-name">PAY build</div>
+        </div>
+        <div class="pipe-step" style="text-align:center;">
+          <div class="pipe-step-label">squad CI</div>
+          <div class="pipe-step-name">UIKIT build</div>
+        </div>
+        <div class="pipe-step" style="text-align:center;">
+          <div class="pipe-step-label">squad CI</div>
+          <div class="pipe-step-name">NOTIF build</div>
+        </div>
+      </div>
+      <div style="text-align:center; color:rgba(255,255,255,0.2); font-size:20px; margin: 10px 0;">&#8595;</div>
+      <div style="display: flex; gap: 8px; min-width: 560px;">
+        <div class="pipe-step active" style="flex:1; text-align:center;">
+          <div class="pipe-step-label">release pipeline</div>
+          <div class="pipe-step-name">Assemble + sign IPA / AAB</div>
+        </div>
+        <div class="pipe-arrow" style="align-self:center;">&#8594;</div>
+        <div class="pipe-step active" style="flex:1; text-align:center;">
+          <div class="pipe-step-label">artifacts</div>
+          <div class="pipe-step-name">TestFlight + Firebase dist</div>
+        </div>
+        <div class="pipe-arrow" style="align-self:center;">&#8594;</div>
+        <div class="pipe-step" style="flex:1; text-align:center;">
+          <div class="pipe-step-label">sync</div>
+          <div class="pipe-step-name">Jira status update</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>The Jira webhook integration is the glue that makes this work without human intervention. When the release pipeline succeeds, a webhook fires to move the entire release epic from <em>In Progress</em> to <em>Ready for QA</em>. When QA signs off each child issue, a Jira automation rule checks if all child issues are done — and if so, moves the parent epic to <em>Ready for Security</em>.</p>
+    </div>
+
+    <div class="callout amber">
+      <div class="callout-title">Automation rule example</div>
+      <p>Trigger: All child issues under MOB-REL-88 transition to Done &#8594; Action: Move MOB-REL-88 to "Security Review" &#8594; Notify: Slack #mobile-release channel</p>
+    </div>
+  </div>
+
+  <!-- PHASE 5 -->
+  <div class="section" id="s5">
+    <div class="phase-header">
+      <div class="phase-num coral">PHASE 05</div>
+      <div class="phase-title-block">
+        <h2>AI-Generated Release Notes</h2>
+        <div class="phase-subtitle">Delta-aware · audience-specific · Jira + git diff powered</div>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Writing release notes is the task everyone owns and nobody prioritizes. By the time a release ships, the engineer who wrote the feature is three sprints ahead and the PM is in a different standup. AI changes this equation entirely.</p>
+      <p>The release pipeline runs a release notes generation step that pulls two data sources: the structured Jira issue data for all child issues merged into this release train (titles, descriptions, labels, issue type), and the raw git diff between the current release tag and the last shipped tag. A language model synthesizes both into three audience-targeted formats: user-facing store copy, internal engineering changelog, and a QA test focus summary.</p>
+    </div>
+
+    <div class="ai-box">
+      <div class="ai-box-title">Generated release notes — v4.12.0 delta from v4.11.2</div>
+
+      <div class="ai-note-item">
+        <span class="ai-note-badge feat">FEAT</span>
+        <div>
+          <div class="ai-note-text">Biometric passkey fallback now activates automatically when Face ID fails twice, reducing login friction for users in low-light environments.</div>
+          <div class="ai-note-diff">AUTH-441 &#183; +312 -48 lines &#183; auth/biometric/fallback.swift</div>
+        </div>
+      </div>
+
+      <div class="ai-note-item">
+        <span class="ai-note-badge feat">FEAT</span>
+        <div>
+          <div class="ai-note-text">UPI deep links (v2 spec) now resolve in under 400ms on Android 13+, with graceful fallback to in-app webview for older devices.</div>
+          <div class="ai-note-diff">PAY-210 &#183; +891 -220 lines &#183; payments/upi/deeplink.kt</div>
+        </div>
+      </div>
+
+      <div class="ai-note-item">
+        <span class="ai-note-badge fix">FIX</span>
+        <div>
+          <div class="ai-note-text">Resolved a session token refresh race condition that caused 0.3% of users to be silently logged out during background sync.</div>
+          <div class="ai-note-diff">AUTH-449 &#183; +67 -91 lines &#183; auth/session/tokenmanager.swift</div>
+        </div>
+      </div>
+
+      <div class="ai-note-item">
+        <span class="ai-note-badge perf">PERF</span>
+        <div>
+          <div class="ai-note-text">Dark mode token architecture refactored — initial render time drops by ~18ms on mid-range devices due to reduced color resolution calls.</div>
+          <div class="ai-note-diff">UIKIT-95 &#183; +1,240 -890 lines &#183; uikit/tokens/colorResolver.ts</div>
+        </div>
+      </div>
+
+      <div class="ai-note-item">
+        <span class="ai-note-badge sec">SEC</span>
+        <div>
+          <div class="ai-note-text">Certificate pinning updated to include the new intermediate CA bundle expiring Q3 2026.</div>
+          <div class="ai-note-diff">SEC-88 &#183; +22 -8 lines &#183; network/security/pinning.json</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.07);">
+        <span style="font-family:'DM Mono',monospace; font-size:10px; color:rgba(255,255,255,0.3);">Generated from 24 merged issues &#183; git diff v4.11.2..v4.12.0 &#183; 4,821 lines changed &#183; QA summary attached</span>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>The AI model is also prompted to flag high-risk changes — any diff touching authentication flows, payment processing, or cryptographic primitives gets a risk annotation that feeds directly into the security testing priority queue. This means the security team always starts their review from the most critical surface area, not alphabetical file order.</p>
+    </div>
+  </div>
+
+  <!-- PHASE 6 -->
+  <div class="section" id="s6">
+    <div class="phase-header">
+      <div class="phase-num pink">PHASE 06</div>
+      <div class="phase-title-block">
+        <h2>Security Testing &amp; Clearance</h2>
+        <div class="phase-subtitle">DAST · baseline functional testing · sign-off workflow</div>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Before any binary goes near the App Store or Play Console, it runs through a security gate. This isn't a full-scale penetration test for every release — that's reserved for major versions. What every release needs is a baseline security check on the critical functional paths that changed.</p>
+      <p>The AI-generated risk annotations from Phase 5 drive this prioritization. The security team runs a targeted suite: SSL certificate validation, API authentication checks, data-at-rest encryption spot checks, deep link hijacking tests, and Webview origin validation. Static analysis (via tools like MobSF or Semgrep) runs automatically in the CI pipeline; the human security reviewer focuses on the dynamic and behavioral checks.</p>
+    </div>
+
+    <div class="security-grid">
+      <div class="security-card">
+        <div class="security-icon">[ SSL ]</div>
+        <div class="security-card-title">Certificate pinning</div>
+        <div class="security-card-desc">Validates updated intermediate CA bundle against production and staging endpoints.</div>
+      </div>
+      <div class="security-card">
+        <div class="security-icon">[ AUTH ]</div>
+        <div class="security-card-title">Session integrity</div>
+        <div class="security-card-desc">Checks token refresh flows, logout behavior, and biometric bypass scenarios.</div>
+      </div>
+      <div class="security-card">
+        <div class="security-icon">[ PAY ]</div>
+        <div class="security-card-title">Payment flow audit</div>
+        <div class="security-card-desc">Verifies UPI deep link origin validation and confirms no plaintext amount transmission.</div>
+      </div>
+      <div class="security-card">
+        <div class="security-icon">[ LINK ]</div>
+        <div class="security-card-title">Deep link hijack</div>
+        <div class="security-card-desc">Tests registered URL schemes for open redirect and intent spoofing vectors.</div>
+      </div>
+      <div class="security-card">
+        <div class="security-icon">[ SAST ]</div>
+        <div class="security-card-title">Static analysis</div>
+        <div class="security-card-desc">MobSF + Semgrep rules run in CI. Human review for medium/high severity findings only.</div>
+      </div>
+      <div class="security-card">
+        <div class="security-icon">[ DATA ]</div>
+        <div class="security-card-title">Data at rest</div>
+        <div class="security-card-desc">Keychain / Keystore audit for any new sensitive data written in this release delta.</div>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>Clearance is formal — a security sign-off ticket (<code>SEC-REL-v4.12.0</code>) must transition to <em>Approved</em> in Jira before the CI pipeline unlocks the store submission step. The Jira automation rule blocks the pipeline webhook until that transition fires. No workarounds, no Slack overrides.</p>
+    </div>
+
+    <div class="clearance-badge">
+      <span class="check">&#10003;</span> SEC-REL-v4.12.0 — Security Cleared — 14 Apr 2025 09:42 UTC
+    </div>
+  </div>
+
+  <!-- PHASE 7 -->
+  <div class="section" id="s7">
+    <div class="phase-header">
+      <div class="phase-num green">PHASE 07</div>
+      <div class="phase-title-block">
+        <h2>App Store &amp; Play Store Release</h2>
+        <div class="phase-subtitle">Automated store submission · review strategy · phased rollout setup</div>
+      </div>
+    </div>
+    <div class="prose">
+      <p>With security clearance in hand, the CI pipeline triggers the store submission step. For iOS, Fastlane's <code>deliver</code> action uploads the signed IPA to App Store Connect, sets the version metadata (including the AI-generated user-facing release notes), configures the phased release toggle, and submits for review. For Android, the Gradle Play Publisher plugin publishes the AAB to the Play Console internal track, promotes it to production with phased rollout configured at 5% to start.</p>
+      <p>App Store review is the variable no one can fully automate. The team maintains a review readiness checklist: screenshots are pre-rendered for all device classes, privacy manifests are updated, and the review notes field is pre-filled with context about what changed and why — especially for any permission changes. This reduces back-and-forth rejections dramatically.</p>
+      <p>While App Store review proceeds (typically 24–48 hours), the Android release is often already in phased rollout. The operations team monitors Android first — it's a leading indicator of any production issues before the iOS release reaches most users.</p>
+    </div>
+
+    <div class="callout blue">
+      <div class="callout-title">Fastlane lane example</div>
+      <p>lane :release &#8594; build_app &#8594; upload_to_testflight &#8594; promote_to_appstore(phased_release: true, rollout: 0.05) &#8594; update_jira_status</p>
+    </div>
+
+    <div class="tag-list">
+      <span class="tag green">Fastlane deliver</span>
+      <span class="tag blue">Gradle Play Publisher</span>
+      <span class="tag amber">5% initial rollout</span>
+      <span class="tag purple">Jira status sync post-submit</span>
+      <span class="tag coral">Review notes pre-filled</span>
+    </div>
+  </div>
+
+  <!-- PHASE 8 -->
+  <div class="section" id="s8">
+    <div class="phase-header">
+      <div class="phase-num teal">PHASE 08</div>
+      <div class="phase-title-block">
+        <h2>The Release Rollout Board</h2>
+        <div class="phase-subtitle">Live status tracking · phased rollout monitoring · halt triggers</div>
+      </div>
+    </div>
+    <div class="prose">
+      <p>Post-approval, the release manager's primary interface is the rollout board — a live Jira dashboard (or supplementary ops tool like Grafana or a custom release dashboard) that aggregates the rollout percentage, crash rate delta, ANR rate, and user-reported issues per platform in real time.</p>
+      <p>The rollout moves through defined thresholds: 5% → 20% → 50% → 100%, with a mandatory observation window at each stage. The observation window checks three things: crash-free session rate must not drop more than 0.5% from baseline, P95 API latency must stay within 10% of the pre-release average, and the Play Store / App Store rating must not decline by more than 0.1 stars in 24 hours.</p>
+      <p>If any threshold is breached, the rollout is paused automatically — the CI pipeline pushes a pause command to the Play Console via the Google Play Developer API, and an alert fires into the release Slack channel. The Jira release board is updated to reflect the pause status. On iOS, pausing means expediting a hotfix through App Store review using the expedited review pathway.</p>
+    </div>
+
+    <div class="rollout-board">
+      <div class="rollout-header">
+        <div class="rollout-title"><span class="live-dot"></span>Rollout board — v4.12.0 live</div>
+        <div style="font-family:'DM Mono',monospace; font-size:11px; color:var(--color-text-tertiary);">Last updated 3 min ago</div>
+      </div>
+
+      <div class="rollout-row">
+        <span class="store-badge ios">iOS</span>
+        <span class="rollout-pct" style="color:#378ADD;">20%</span>
+        <div class="rollout-bar-wrap">
+          <div class="rollout-bar ios" style="width:20%;"></div>
+        </div>
+        <span class="rollout-status ok">Healthy</span>
+      </div>
+
+      <div class="rollout-row">
+        <span class="store-badge android">Android</span>
+        <span class="rollout-pct" style="color:#1D9E75;">50%</span>
+        <div class="rollout-bar-wrap">
+          <div class="rollout-bar android" style="width:50%;"></div>
+        </div>
+        <span class="rollout-status ok">Healthy</span>
+      </div>
+
+      <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:1px; background:var(--color-border-tertiary);">
+        <div style="background:var(--color-background-primary); padding:10px 14px; text-align:center;">
+          <div style="font-family:'DM Mono',monospace; font-size:10px; color:var(--color-text-tertiary); margin-bottom:4px; text-transform:uppercase;">Crash-free</div>
+          <div style="font-size:16px; font-weight:500; color:#1D9E75;">99.78%</div>
+          <div style="font-family:'DM Mono',monospace; font-size:10px; color:#1D9E75;">+0.01%</div>
+        </div>
+        <div style="background:var(--color-background-primary); padding:10px 14px; text-align:center;">
+          <div style="font-family:'DM Mono',monospace; font-size:10px; color:var(--color-text-tertiary); margin-bottom:4px; text-transform:uppercase;">P95 latency</div>
+          <div style="font-size:16px; font-weight:500; color:var(--color-text-primary);">342ms</div>
+          <div style="font-family:'DM Mono',monospace; font-size:10px; color:#1D9E75;">-12ms</div>
+        </div>
+        <div style="background:var(--color-background-primary); padding:10px 14px; text-align:center;">
+          <div style="font-family:'DM Mono',monospace; font-size:10px; color:var(--color-text-tertiary); margin-bottom:4px; text-transform:uppercase;">Rating</div>
+          <div style="font-size:16px; font-weight:500; color:var(--color-text-primary);">4.7</div>
+          <div style="font-family:'DM Mono',monospace; font-size:10px; color:var(--color-text-tertiary);">no change</div>
+        </div>
+        <div style="background:var(--color-background-primary); padding:10px 14px; text-align:center;">
+          <div style="font-family:'DM Mono',monospace; font-size:10px; color:var(--color-text-tertiary); margin-bottom:4px; text-transform:uppercase;">ANR rate</div>
+          <div style="font-size:16px; font-weight:500; color:var(--color-text-primary);">0.12%</div>
+          <div style="font-family:'DM Mono',monospace; font-size:10px; color:#1D9E75;">-0.04%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>When a hiccup surfaces — say a crash spike in Android 12 devices — the Jira release epic is immediately updated with a child issue tagged <code>Release-Blocker</code>. The rollout is paused at the current percentage. The responsible squad investigates using the crash traces from Firebase Crashlytics or Sentry, ships a hotfix to the release branch, and the CI pipeline re-builds and re-submits. The rollout board reflects the pause status and the expected resumption window.</p>
+      <p>A fully healthy rollout completes its 100% transition within five to seven days of initial submission, at which point the release epic in Jira is moved to <em>Released</em>, the release tag is pushed to the git repo, and the post-release retro is scheduled. The next train is already loading.</p>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">Rollout halt trigger logic</div>
+      <p>Crash-free delta &gt; -0.5% OR P95 latency +10% OR rating delta &lt; -0.1 &#8594; Auto-pause rollout &#8594; Create Jira blocker &#8594; Alert #mobile-release &#8594; Await hotfix green build</p>
+    </div>
+  </div>
+
+  <!-- CLOSING -->
+  <div class="section" style="border-bottom:none;">
+    <div class="phase-title-block" style="margin-bottom:1.2rem;">
+      <h2 style="font-family:'Playfair Display',serif; font-size:1.5rem;">Closing thoughts</h2>
+    </div>
+    <div class="prose">
+      <p>A mature mobile release process is really a distributed coordination system. Jira is the coordination layer. CI/CD is the execution engine. AI handles the documentation work that historically fell through the cracks. The phased rollout board is your safety net with an emergency stop.</p>
+      <p>The biggest cultural shift this requires is accepting that the schedule drives the train, not the other way around. Features that miss code freeze aren't failures — they're the next train's opportunity. That mental model, combined with the automation described above, is what separates teams that ship confidently from teams that ship nervously.</p>
+      <p>The tools are mature, the patterns are proven. The investment is in wiring them together intentionally — and then trusting the system you built.</p>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
